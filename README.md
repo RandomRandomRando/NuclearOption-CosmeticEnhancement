@@ -1,16 +1,18 @@
-# Nuclear Option Visual Enhancement
+# Nuclear Option Cosmetic Enhancement
 
 An unofficial fan mod, not made or endorsed by Shockfront Studios.
+
+> **Work in progress.** This mod is still being developed. So far it covers four aircraft, their cockpits and the munitions listed below. The other aircraft, vehicles, ships and buildings still look as they do in the game. Nothing is final: things that are already in may still change.
 
 ![The Vortex, Chicane, Vagrant and Brawler](docs/img/banner.jpg)
 
 Free mods that change looks and sound only: four aircraft with their cockpits, the missiles, bombs and rockets, their smoke and their motors. The game (on a server, the server) still decides flight, weapons, sensors, damage and hits, and other players need nothing.
 
-**[Download everything (one zip)](../../releases/latest/download/NuclearOption_VisualEnhancement.zip)**
+**[Download everything (one zip)](../../releases/latest/download/NuclearOption_CosmeticEnhancement.zip)**
 
 ## Before and after
 
-Left is the game, right is the mod. All pictures are Blender renders, with the same camera and light for both. **[Compare them with a slider on the project page](https://randomrandomrando.github.io/NuclearOption-VisualEnhancement/)**.
+Left is the game, right is the mod. All pictures are Blender renders, with the same camera and light for both. **[Compare them with a slider on the project page](https://randomrandomrando.github.io/NuclearOption-CosmeticEnhancement/)**.
 
 ![Chicane, the game on the left, the mod on the right](docs/img/ba_chicane_mid.jpg)
 ![Vortex, the game on the left, the mod on the right](docs/img/ba_vortex_nose.jpg)
@@ -71,6 +73,13 @@ Want only one aircraft? Copy just its two folders. Each works alone.
 **Update:** delete the old mod folders, then copy the new ones. **Remove:** delete the folders. In flight, Ctrl+F5 to Ctrl+F11 switch each mod off and on.
 
 Blueprinter is not needed.
+
+## Good to know
+
+- **Tested with** game version 0.35.4 and BepInEx 5.4.23.4 on Windows, in single player. A game update can break parts of the mod; those parts then show the game's own look until the mod is updated.
+- **Disk space:** about 5 GB for everything, half of it built on first start.
+- **Performance:** the models and pictures are much larger than the game's. On a PC with little memory, install only the aircraft you fly.
+- **Something looks wrong?** Open an issue on the project's GitHub page. Name the aircraft and paint scheme, say what you see, and attach `BepInEx\LogOutput.log` and a screenshot. Your Windows user name can appear in that log, so remove it first if you want.
 
 ## Whose is what
 
