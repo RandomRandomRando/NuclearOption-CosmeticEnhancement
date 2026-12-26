@@ -3,6 +3,8 @@
 An unofficial fan mod, not made or endorsed by Shockfront Studios.
 
 > **Work in progress.** This mod is still being developed. So far it covers four aircraft, their cockpits and the munitions listed below. The other aircraft, vehicles, ships and buildings still look as they do in the game. Nothing is final: things that are already in may still change.
+>
+> **Made entirely by AI.** The models, paint, code, sounds, pictures and texts of this mod were all made by AI assistants. A person chose the direction, gave feedback and decided what went in.
 
 ![The Vortex, Chicane, Vagrant and Brawler](docs/img/banner.jpg)
 
@@ -88,8 +90,6 @@ Blueprinter is not needed.
 ## Whose is what
 
 The download holds none of the game's own model, picture or sound files. The aircraft and weapons are Shockfront's designs, and our panel lines and markings, redrawn or sharpened, follow the game's layout. Everything based on those designs remains Shockfront's, as section 5.3 of the game's licence says; we claim nothing in it. Our own work is the added parts, the added paint and the plugin code.
-
-Models, paint, code and packaging were made with substantial help from an AI assistant.
 
 ## Licence
 
