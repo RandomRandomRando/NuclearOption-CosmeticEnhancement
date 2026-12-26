@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 // Visual only: a new crew station for the Vortex on this PC.
 // The game's tactical screen, warning lights, stick and throttle keep working as they are; only the meshes and paint around them change.
 // Every warning and the nozzle angle come from the aircraft's real state; nothing here is random or sent to anyone else.
-[BepInPlugin("local.nuclearoption.vortexcockpit", "Vortex Cockpit", "0.1.0")]
+[BepInPlugin("local.nuclearoption.vortexcockpit", "Vortex Cockpit", "0.1.1")]
 public class VortexCockpit : BaseUnityPlugin
 {
     class Part { public string on, mesh, file; public bool screen, seat; public Mesh hd, stock; public Material[] mats, stockMats; }
@@ -126,6 +126,7 @@ public class VortexCockpit : BaseUnityPlugin
     void Scan(bool hd)
     {
         if (broken || lever==null) return;
+        if (hd && BlueprinterWait.Hold(this, log, () => { if (on) Scan(true); })) return;
         try
         {
             if (hd && grip == null) foreach (Material m in Resources.FindObjectsOfTypeAll<Material>()) if (m.name == "hotas") { gripStock = m; grip = Skin(m, "cx_grip"); break; }

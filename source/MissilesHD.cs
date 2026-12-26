@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 
 // Visual only: gives the AAM-29, IRM-S1, IRM-S2 and MMR-S3 new meshes and materials on this PC.
 // Steering command, motor state and target are only read, to move the parts you see. Colliders, mass, seeker, stats and networking are never changed.
-[BepInPlugin("local.nuclearoption.missileshd", "Missiles HD", "0.1.0")]
+[BepInPlugin("local.nuclearoption.missileshd", "Missiles HD", "0.1.1")]
 public class MissilesHD : BaseUnityPlugin
 {
     public class Kind
@@ -202,6 +202,7 @@ public class MissilesHD : BaseUnityPlugin
     void Scan(bool toHd)
     {
         if (broken) return;
+        if (toHd && BlueprinterWait.Hold(this, log, () => { if (on) Scan(true); })) return;
         try
         {
             int n = 0; var loose = new List<MeshFilter>();

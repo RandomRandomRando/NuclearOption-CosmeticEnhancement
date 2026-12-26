@@ -11,7 +11,7 @@ using UnityEngine.SceneManagement;
 
 // Visual only: new crew stations for the SAH-46 Chicane on this PC, after the RAH-66's, with modern displays.
 // The game's tactical screen, warning lights, stick and collective keep working as they are; only the meshes and paint around them change.
-[BepInPlugin("local.nuclearoption.chicanecockpit", "Chicane Cockpit", "0.4.0")]
+[BepInPlugin("local.nuclearoption.chicanecockpit", "Chicane Cockpit", "0.4.1")]
 public class ChicaneCockpit : BaseUnityPlugin
 {
     class Part { public string on, mesh, file; public bool grips, screen; public Mesh hd, stock; public Material[] mats, stockMats; }
@@ -137,6 +137,7 @@ public class ChicaneCockpit : BaseUnityPlugin
     void Scan(bool hd)
     {
         if (broken || lever==null) return;
+        if (hd && BlueprinterWait.Hold(this, log, () => { if (on) Scan(true); })) return;
         try
         {
             if (hd && grip == null) foreach (Material m in Resources.FindObjectsOfTypeAll<Material>()) if (m.name == "hotas") { gripStock = m; grip = Skin(m, "ck_grip"); break; }

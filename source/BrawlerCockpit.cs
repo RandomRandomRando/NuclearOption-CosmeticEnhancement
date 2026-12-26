@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 // Visual only: a new crew station for the A-19 Brawler on this PC, with one wide display.
 // The game's tactical screen, warning lights, stick and throttle keep working as they are; only the meshes and paint around them change.
 // Every warning comes from the aircraft's real state; nothing here is random or sent to anyone else.
-[BepInPlugin("local.nuclearoption.brawlercockpit", "Brawler Cockpit", "0.1.0")]
+[BepInPlugin("local.nuclearoption.brawlercockpit", "Brawler Cockpit", "0.1.1")]
 public class BrawlerCockpit : BaseUnityPlugin
 {
     class Part { public string on, mesh, file; public bool screen; public Mesh hd, stock; public Material[] mats, stockMats; }
@@ -126,6 +126,7 @@ public class BrawlerCockpit : BaseUnityPlugin
     void Scan(bool hd)
     {
         if (broken || lever==null) return;
+        if (hd && BlueprinterWait.Hold(this, log, () => { if (on) Scan(true); })) return;
         try
         {
             if (hd && grip == null) foreach (Material m in Resources.FindObjectsOfTypeAll<Material>()) if (m.name == "hotas") { gripStock = m; grip = Skin(m, "cb_grip"); break; }

@@ -12,7 +12,7 @@ using UnityEngine.SceneManagement;
 // Visual only: two new crew stations for the Vagrant on this PC, student in front, instructor behind.
 // The game's tactical screen, warning lights, stick and throttle keep working as they are; only the meshes and paint around them change.
 // Every warning and the nozzle angle come from the aircraft's real state; nothing here is random or sent to anyone else.
-[BepInPlugin("local.nuclearoption.vagrantcockpit", "Vagrant Cockpit", "0.1.0")]
+[BepInPlugin("local.nuclearoption.vagrantcockpit", "Vagrant Cockpit", "0.1.1")]
 public class VagrantCockpit : BaseUnityPlugin
 {
     class Part { public string on, mesh, file; public bool screen, grips, seat; public Vector3 panel, console; public Mesh hd, stock; public Material[] mats, stockMats; }
@@ -129,6 +129,7 @@ public class VagrantCockpit : BaseUnityPlugin
     void Scan(bool hd)
     {
         if (broken || lever==null) return;
+        if (hd && BlueprinterWait.Hold(this, log, () => { if (on) Scan(true); })) return;
         try
         {
             if (hd && grip == null) foreach (Material m in Resources.FindObjectsOfTypeAll<Material>()) if (m.name == "hotas") { gripStock = m; grip = Skin(m, "cv_grip"); break; }

@@ -13,7 +13,7 @@ using UnityEngine.SceneManagement;
 // Visual only: gives the Eyeball Mk.II, AGR-18 and AGR-24 new meshes and materials on this PC.
 // Steering command, motor state, speed and target are only read, to move the parts you see.
 // Positions, colliders, mass, seekers, stats and networking are never changed.
-[BepInPlugin("local.nuclearoption.munitionshd", "Munitions HD", "0.1.0")]
+[BepInPlugin("local.nuclearoption.munitionshd", "Munitions HD", "0.1.1")]
 public class MunitionsHD : BaseUnityPlugin
 {
     public enum Fold { None, Back, Wrap, Slide }
@@ -101,6 +101,7 @@ public class MunitionsHD : BaseUnityPlugin
     void Scan(bool toHd)
     {
         if (broken) return;
+        if (toHd && BlueprinterWait.Hold(this, Logger, () => { if (on) Scan(true); })) return;
         try
         {
             int count = 0; waiting = false;
