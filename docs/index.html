@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nuclear Option Visual Enhancement, an unofficial fan mod</title>
+<title>Nuclear Option Cosmetic Enhancement, an unofficial fan mod</title>
 <meta name="description" content="Free mods for Nuclear Option that change looks and sound only: four aircraft with their cockpits, missiles, bombs and rockets.">
-<meta property="og:title" content="Nuclear Option Visual Enhancement (unofficial fan mod)"><meta property="og:description" content="Free, looks and sound only: four aircraft with their cockpits, missiles, bombs and rockets."><meta property="og:image" content="https://randomrandomrando.github.io/NuclearOption-VisualEnhancement/img/banner.jpg">
+<meta property="og:title" content="Nuclear Option Cosmetic Enhancement (unofficial fan mod)"><meta property="og:description" content="Free, looks and sound only: four aircraft with their cockpits, missiles, bombs and rockets."><meta property="og:image" content="https://randomrandomrando.github.io/NuclearOption-CosmeticEnhancement/img/banner.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -25,6 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lead{font-size:1.2rem;max-width:46ch}
 .get{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:.8em 1.3em;margin-top:1.4em}
 .get:hover{background:var(--flare)}
+.wip{background:var(--hull);border-left:4px solid var(--flare);padding:.1em 0 .1em .9em;margin-top:1.2em;max-width:46ch}
 .under{color:var(--soft);font-size:.95rem;margin-top:.7em}
 /* hero: an aircraft and its paint card */
 .hero{padding:40px 0 0;overflow:hidden}
@@ -32,7 +33,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .planes button{background:none;border:0;border-bottom:3px solid transparent;padding:.45em 0}
 .planes button[aria-pressed=true]{border-color:var(--flare)}
 .top{position:relative;z-index:1;max-width:560px}
-.stage{position:relative;margin:-225px 0 0 5%;aspect-ratio:2/1;width:100%;pointer-events:none}
+.stage{position:relative;margin:-300px 0 0 9%;aspect-ratio:2/1;width:100%;pointer-events:none}
 .stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
 .stage img.on{opacity:1}
 .card{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 40px}
@@ -80,9 +81,10 @@ footer p{max-width:92ch}
 <body>
 <header class="hero"><div class="wrap">
 <div class="top"><div>
-<h1>Nuclear Option Visual Enhancement</h1>
+<h1>Nuclear Option Cosmetic Enhancement</h1>
 <p class="lead">An unofficial fan mod. Four aircraft with their cockpits, missiles, bombs and rockets, and the smoke behind them. Free. Only looks and sound change.</p>
-<a class="get" href="https://github.com/RandomRandomRando/NuclearOption-VisualEnhancement/releases/latest/download/NuclearOption_VisualEnhancement.zip">Download everything (one zip)</a>
+<a class="get" href="https://github.com/RandomRandomRando/NuclearOption-CosmeticEnhancement/releases/latest/download/NuclearOption_CosmeticEnhancement.zip">Download everything (one zip)</a>
+<p class="wip"><strong>Work in progress.</strong> So far this covers four aircraft, their cockpits and the munitions. Everything else still looks as it does in the game. Nothing is final, and what is in may still change.</p>
 <p class="under">Needs your own copy of the game and BepInEx 5. <a href="#install">How to install</a></p>
 </div></div>
 <div class="stage" id="stage" role="img" aria-live="polite"></div>
@@ -138,8 +140,11 @@ footer p{max-width:92ch}
 <li>The game (on a server, the server) still decides flight, weapons, sensors, damage and hits. Other players need nothing.</li>
 <li>Missiles also get motor sounds, and at night flares light up their surroundings, on every aircraft.</li>
 <li>The download holds none of the game's own model, picture or sound files. Don't share the <code>built</code> folders the mods make on your PC: those contain Shockfront's work.</li>
+<li>Tested with game version 0.35.4 in single player. A game update can break parts of the mod; those then show the game's own look.</li>
+<li>Takes about 5 GB of disk space, half of it built on first start.</li>
+<li>Something looks wrong? <a href="https://github.com/RandomRandomRando/NuclearOption-CosmeticEnhancement/issues">Open an issue on GitHub</a> with the aircraft, the paint scheme and a screenshot.</li>
 <li>Models, paint and code were made with substantial help from an AI assistant.</li>
-<li>The source code is <a href="https://github.com/RandomRandomRando/NuclearOption-VisualEnhancement">on GitHub</a>.</li>
+<li>The source code is <a href="https://github.com/RandomRandomRando/NuclearOption-CosmeticEnhancement">on GitHub</a>.</li>
 <li>Our own work may be shared and changed with credit, but not sold. The licence file on GitHub has the details.</li>
 </ul>
 </div></section>
