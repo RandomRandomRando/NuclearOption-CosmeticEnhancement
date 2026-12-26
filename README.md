@@ -35,7 +35,11 @@ On the Chicane and the Vortex the dispenser sits behind two doors. They snap ope
 
 ### Smoke
 
-Many modern missiles burn propellant that leaves little smoke, so most trails are thin and fade fast. At altitude they grow thicker.
+- **Launch smoke:** StratoLance R9 launchers on land fill their surroundings with smoke that is simulated live. The exhaust strikes the ground and spreads, tears up dust in the colour of the soil, and drifts with the wind. It flows around buildings, clouds from several launches roll into each other, and rotors blow it away. The sun lights it from one side and leaves it dark underneath.
+- **Missile trails:** many modern missiles burn propellant that leaves little smoke, so most trails are thin and fade fast. At altitude they grow thicker.
+- **Explosions high up:** where the air is thin, warheads make a short flash and a clear bubble instead of rolling smoke.
+
+The launch smoke has its own settings, for example fewer puffs for slower PCs: `BepInEx/config`, in the file for launch smoke.
 
 ### Munitions, all to one scale
 
@@ -58,7 +62,7 @@ Many modern missiles burn propellant that leaves little smoke, so most trails ar
 | BrawlerHD, BrawlerCockpit | A-19 Brawler, outside and cockpit |
 | VagrantHD, VagrantCockpit | Vagrant, outside and both seats |
 | MissilesHD, MunitionsHD | missiles, bombs and rockets, with smoke trails and motor sounds after their real counterparts; quieter blasts high up; flares light up their surroundings at night, on every aircraft; smoother turning of other players' missiles on your screen |
-| LaunchSmoke | smoke and dust of ground launchers |
+| LaunchSmoke | live simulated smoke and dust at StratoLance R9 launchers |
 
 Want only one aircraft? Copy just its two folders. Each works alone.
 
