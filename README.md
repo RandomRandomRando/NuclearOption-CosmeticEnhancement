@@ -78,7 +78,7 @@ Want only one aircraft? Copy just its two folders. Each works alone.
 
 **Update:** delete the old mod folders, then copy the new ones. **Remove:** delete the folders. In flight, Ctrl+F5 to Ctrl+F11 switch each mod off and on.
 
-Blueprinter is not needed.
+Blueprinter is not needed. If you use it, both work together from version 0.9.1 on.
 
 ## Good to know
 
