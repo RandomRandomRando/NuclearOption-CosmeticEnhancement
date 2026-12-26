@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nuclear Option Visual Enhancement, an unofficial fan mod</title>
+<meta name="description" content="Free mods for Nuclear Option that change looks and sound only: four aircraft with their cockpits, missiles, bombs and rockets.">
+<meta property="og:title" content="Nuclear Option Visual Enhancement (unofficial fan mod)"><meta property="og:description" content="Free, looks and sound only: four aircraft with their cockpits, missiles, bombs and rockets."><meta property="og:image" content="https://randomrandomrando.github.io/NuclearOption-VisualEnhancement/img/banner.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--hull:#b9c0c1;--panel:#c9cfcf;--seam:#8b9596;--ink:#182023;--soft:#3d484b;--flare:#a3271f;--bay:#23292b;--bayink:#dfe4e3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--hull);color:var(--ink);font:400 1.0625rem/1.6 Barlow,"Segoe UI",sans-serif}
+.wrap{max-width:1240px;margin:0 auto;padding:0 28px}
+h1,h2{font-family:"Chakra Petch","Segoe UI",sans-serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,3.7vw,3.1rem);max-width:15ch}
+h2{font-size:clamp(1.6rem,2.9vw,2.3rem)}
+h3{font:600 1.15rem/1.3 Barlow,sans-serif;margin:0}
+p{max-width:64ch;margin:.7em 0 0}
+a{color:inherit;text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--flare);outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}
+.lead{font-size:1.2rem;max-width:46ch}
+.get{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;padding:.8em 1.3em;margin-top:1.4em}
+.get:hover{background:var(--flare)}
+.under{color:var(--soft);font-size:.95rem;margin-top:.7em}
+/* hero: an aircraft and its paint card */
+.hero{padding:40px 0 0;overflow:hidden}
+.planes{display:flex;flex-wrap:wrap;gap:4px 22px;font:600 1.1rem "Barlow Condensed",sans-serif}
+.planes button{background:none;border:0;border-bottom:3px solid transparent;padding:.45em 0}
+.planes button[aria-pressed=true]{border-color:var(--flare)}
+.top{position:relative;z-index:1;max-width:560px}
+.stage{position:relative;margin:-225px 0 0 5%;aspect-ratio:2/1;width:100%;pointer-events:none}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}
+.stage img.on{opacity:1}
+.card{display:flex;flex-wrap:wrap;gap:10px;padding:0 0 40px}
+.chip{width:132px;background:#eef0ee;border:0;padding:0 0 9px;text-align:left;box-shadow:0 1px 3px #0004}
+.chip i{display:block;height:62px;background-size:cover;background-position:center}
+.chip span{display:block;padding:8px 10px 0;font:600 1rem/1.15 "Barlow Condensed",sans-serif}
+.chip[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+section{padding:72px 0 0}
+/* compare */
+.bar{display:flex;flex-wrap:wrap;gap:8px 28px;margin:22px 0 12px;align-items:center}
+.cmp{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--seam)}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.cmp .b{clip-path:inset(0 0 0 var(--x,50%))}
+.cmp::after{content:"";position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;pointer-events:none}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y;z-index:2}
+.cmp:focus-within{outline:3px solid var(--flare);outline-offset:3px}
+.cmp b{position:absolute;bottom:12px;background:#182023d9;color:#fff;font:600 1rem/1 "Barlow Condensed",sans-serif;padding:.45em .65em;pointer-events:none;z-index:1}
+.cmp b:nth-of-type(1){left:12px}.cmp b:nth-of-type(2){right:12px}
+@media(min-width:761px) and (max-width:1100px){.stage{margin-top:-120px}}
+#doors img{aspect-ratio:16/9;object-fit:cover}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:26px;margin-top:26px}
+#doors{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+figure{margin:0}figcaption{margin-top:.6em;color:var(--soft)}
+figure>img{width:100%;display:block}
+/* munitions, one scale */
+.bay{background:var(--bay);color:var(--bayink);margin-top:80px;padding:64px 0}
+.bay p{color:#b5bebd}
+.rack{display:flex;flex-wrap:wrap;gap:30px 34px;align-items:flex-end;margin-top:34px}
+.rack div{max-width:100%}
+.rack img{display:block;max-width:100%;height:auto}
+.rack span{display:block;margin-top:8px;font:500 1.05rem/1.2 "Barlow Condensed",sans-serif}
+.rack em{font-style:normal;color:#93a09f;margin-left:.5em}
+.rule{height:9px;border:2px solid #93a09f;border-top:0;margin-top:26px}
+ol.steps{padding:0;margin:24px 0 0;list-style:none;counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+ol.steps li{counter-increment:s;background:var(--panel);padding:20px 22px 22px}
+ol.steps li::before{content:counter(s);font:700 1.7rem/1 "Chakra Petch",sans-serif;color:var(--flare);display:block;margin-bottom:10px}
+code{font:500 .94em Consolas,ui-monospace,monospace;overflow-wrap:anywhere}
+ul{padding-left:1.1em;max-width:64ch}
+footer{margin-top:84px;border-top:1px solid var(--seam);padding:30px 0 60px;font-size:.92rem;color:var(--soft)}
+footer p{max-width:92ch}
+@media(max-width:760px){.wrap{padding:0 18px}.chip{width:calc(50% - 5px)}.stage{margin:0 -18px;width:auto}section{padding-top:56px}.rack{gap:24px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<div class="top"><div>
+<h1>Nuclear Option Visual Enhancement</h1>
+<p class="lead">An unofficial fan mod. Four aircraft with their cockpits, missiles, bombs and rockets, and the smoke behind them. Free. Only looks and sound change.</p>
+<a class="get" href="https://github.com/RandomRandomRando/NuclearOption-VisualEnhancement/releases/latest/download/NuclearOption_VisualEnhancement.zip">Download everything (one zip)</a>
+<p class="under">Needs your own copy of the game and BepInEx 5. <a href="#install">How to install</a></p>
+</div></div>
+<div class="stage" id="stage" role="img" aria-live="polite"></div>
+<div class="planes" id="planes" role="group" aria-label="Aircraft"></div>
+<div class="card" id="chips" role="group" aria-label="Paint scheme" style="margin-top:16px"></div>
+</div></header>
+
+<main>
+<section id="compare"><div class="wrap">
+<h2>Before and after</h2>
+<p>Drag across the picture. Both halves are Blender renders: the game's original and ours, with the same camera and light.</p>
+<div class="bar"><div class="planes" id="cplanes" role="group" aria-label="Aircraft to compare"></div><div class="planes" id="cviews" role="group" aria-label="View"></div></div>
+<div class="cmp" id="cmp"><img class="a" alt=""><img class="b" alt=""><b>Game</b><b>Mod</b><input type="range" min="0" max="100" value="50" aria-label="Move the line between the game's version and the mod"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Flare doors that work</h2>
+<p>On the Chicane and the Vortex the dispenser sits behind two doors. They snap open when you drop flares, and the cells empty as you use them.</p>
+<div class="two" id="doors"></div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Cockpits</h2>
+<p>New instrument panels, side consoles and larger displays, painted and lettered after real modern jets, with worn grips on the sticks and throttles. The screens show what the game shows.</p>
+<div class="two" id="pits"></div>
+</div></section>
+
+<div class="bay"><div class="wrap">
+<h2>Munitions, all to one scale</h2>
+<p>Each was modelled anew at the size the game uses. The labels give the length.</p>
+<div class="planes" id="which" role="group" aria-label="Show the mod or the game" style="margin-top:14px"><button type="button" aria-pressed="true">Mod</button><button type="button" aria-pressed="false">Game</button></div>
+<div class="rack" id="rack"></div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Smoke like the real motors</h2>
+<p>Many modern missiles burn propellant that leaves little smoke, so most trails here are thin and fade fast, and small rockets leave almost none. At altitude, where the air is cold, the thin trails grow thicker.</p>
+</div></section>
+
+<section id="install"><div class="wrap">
+<h2>Install</h2>
+<ol class="steps">
+<li><h3>Get BepInEx</h3><p>Download <a href="https://github.com/BepInEx/BepInEx/releases">BepInEx 5, x64</a> and unpack it into the game folder. Start the game once, then close it.</p></li>
+<li><h3>Copy the mods</h3><p>Open the zip. Copy the folders inside <code>plugins</code> into <code>Nuclear Option\BepInEx\plugins</code>. For one aircraft only, copy just its two folders.</p></li>
+<li><h3>Start the game</h3><p>The first time you meet an aircraft, its finished parts are built from your own copy of the game. This can take about a minute per aircraft. You see the game's own until then.</p></li>
+</ol>
+<p><strong>To update,</strong> delete the old mod folders, then copy the new ones. <strong>To remove,</strong> delete the folders. In flight, Ctrl+F5 to Ctrl+F11 switch each mod off and on, so you can compare for yourself.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Good to know</h2>
+<ul>
+<li>The game (on a server, the server) still decides flight, weapons, sensors, damage and hits. Other players need nothing.</li>
+<li>Missiles also get motor sounds, and at night flares light up their surroundings, on every aircraft.</li>
+<li>The download holds none of the game's own model, picture or sound files. Don't share the <code>built</code> folders the mods make on your PC: those contain Shockfront's work.</li>
+<li>Models, paint and code were made with substantial help from an AI assistant.</li>
+<li>The source code is <a href="https://github.com/RandomRandomRando/NuclearOption-VisualEnhancement">on GitHub</a>.</li>
+<li>Our own work may be shared and changed with credit, but not sold. The licence file on GitHub has the details.</li>
+</ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+<p>The aircraft and weapons are Shockfront's designs, our panel lines and markings, redrawn or sharpened, follow the game's layout, and everything based on those designs remains Shockfront's. Our own work is the added parts, the added paint and the plugin code.</p>
+<p>This project is an unofficial community modification and is not affiliated with, sponsored by, or endorsed by Shockfront Studios Pty Ltd. Original Nuclear Option assets, vehicle designs, audio, and code are Copyright Shockfront Studios Pty Ltd 2026. All rights reserved. Nuclear Option, the Nuclear Option logo, Shockfront Studios, the Shockfront Studios logo, and all associated logos, illustrations, images, names, vehicles, aircraft, locations, weapons, characters, and the distinctive likeness thereof, are either ® or ™, and/or © Shockfront Studios Pty Ltd, variably registered around the world. Developed and published by Shockfront Studios Pty Ltd. All other trademarks, logos, and copyrights are property of their respective owners.</p>
+</div></footer>
+<script>
+const DATA={"planes": [{"id": "chicane", "name": "Chicane", "schemes": [{"name": "Navy grey", "img": "img/chicane_navy-grey.webp", "chip": "img/chip_chicane_navy-grey.jpg"}, {"name": "Olive drab", "img": "img/chicane_olive-drab.webp", "chip": "img/chip_chicane_olive-drab.jpg"}, {"name": "Desert camouflage", "img": "img/chicane_desert-camouflage.webp", "chip": "img/chip_chicane_desert-camouflage.jpg"}, {"name": "Black", "img": "img/chicane_black.webp", "chip": "img/chip_chicane_black.jpg"}]}, {"id": "vortex", "name": "Vortex", "schemes": [{"name": "BDF navy", "img": "img/vortex_bdf-navy.webp", "chip": "img/chip_vortex_bdf-navy.jpg"}, {"name": "BDF hex", "img": "img/vortex_bdf-hex.webp", "chip": "img/chip_vortex_bdf-hex.jpg"}, {"name": "PALA desert", "img": "img/vortex_pala-desert.webp", "chip": "img/chip_vortex_pala-desert.jpg"}, {"name": "PALA black", "img": "img/vortex_pala-black.webp", "chip": "img/chip_vortex_pala-black.jpg"}]}, {"id": "brawler", "name": "Brawler", "schemes": [{"name": "BDF shark mouth", "img": "img/brawler_bdf-shark-mouth.webp", "chip": "img/chip_brawler_bdf-shark-mouth.jpg"}, {"name": "BDF digital", "img": "img/brawler_bdf-digital.webp", "chip": "img/chip_brawler_bdf-digital.jpg"}, {"name": "BDF temperate", "img": "img/brawler_bdf-temperate.webp", "chip": "img/chip_brawler_bdf-temperate.jpg"}, {"name": "Plain grey", "img": "img/brawler_plain-grey.webp", "chip": "img/chip_brawler_plain-grey.jpg"}, {"name": "PALA desert stripes", "img": "img/brawler_pala-desert-stripes.webp", "chip": "img/chip_brawler_pala-desert-stripes.jpg"}, {"name": "PALA matte black", "img": "img/brawler_pala-matte-black.webp", "chip": "img/chip_brawler_pala-matte-black.jpg"}]}, {"id": "vagrant", "name": "Vagrant", "schemes": [{"name": "Navy grey", "img": "img/vagrant_navy-grey.webp", "chip": "img/chip_vagrant_navy-grey.jpg"}, {"name": "Navy digital", "img": "img/vagrant_navy-digital.webp", "chip": "img/chip_vagrant_navy-digital.jpg"}, {"name": "Temperate camouflage", "img": "img/vagrant_temperate-camouflage.webp", "chip": "img/chip_vagrant_temperate-camouflage.jpg"}, {"name": "Tiger stripes", "img": "img/vagrant_tiger-stripes.webp", "chip": "img/chip_vagrant_tiger-stripes.jpg"}, {"name": "Matte black", "img": "img/vagrant_matte-black.webp", "chip": "img/chip_vagrant_matte-black.jpg"}]}], "views": [{"id": "hero", "name": "Front"}, {"id": "rear", "name": "Rear"}, {"id": "nose", "name": "Nose"}, {"id": "mid", "name": "Middle"}], "doors": [{"img": "img/chicane_doors.jpg", "cap": "Chicane, doors open. A full load is red; used cells are empty."}, {"img": "img/vortex_doors.jpg", "cap": "Vortex, doors open."}], "pits": [{"old": "img/pit_chicane_old.jpg", "new": "img/pit_chicane_new.jpg", "alt": "Chicane, pilot's seat cockpit", "cap": "Chicane, pilot's seat"}, {"old": "img/pit_vortex_old.jpg", "new": "img/pit_vortex_new.jpg", "alt": "Vortex cockpit", "cap": "Vortex"}, {"old": "img/pit_brawler_old.jpg", "new": "img/pit_brawler_new.jpg", "alt": "Brawler cockpit", "cap": "Brawler"}, {"old": "img/pit_vagrant_old.jpg", "new": "img/pit_vagrant_new.jpg", "alt": "Vagrant, front seat cockpit", "cap": "Vagrant, front seat"}], "smoke": [], "munitions": [{"name": "Demolition Bomb", "len": "8.19", "img": "img/m_demo.webp", "old": "img/m_demo_old.webp", "w": 1155, "h": 198}, {"name": "ALND-4", "len": "6.27", "img": "img/m_alnd4.webp", "old": "img/m_alnd4_old.webp", "w": 886, "h": 186}, {"name": "StratoLance R9", "len": "5.05", "img": "img/m_r9.webp", "old": "img/m_r9_old.webp", "w": 715, "h": 108}, {"name": "GPO-2P Auger", "len": "4.64", "img": "img/m_gpo2p.webp", "old": "img/m_gpo2p_old.webp", "w": 658, "h": 226}, {"name": "ARAD-116", "len": "4.44", "img": "img/m_arad116.webp", "old": "img/m_arad116_old.webp", "w": 630, "h": 98}, {"name": "ALM-C450", "len": "4.43", "img": "img/m_almc450.webp", "old": "img/m_almc450_old.webp", "w": 629, "h": 104}, {"name": "AShM-300", "len": "4.39", "img": "img/m_ashm300.webp", "old": "img/m_ashm300_old.webp", "w": 623, "h": 155}, {"name": "GBM-500LR", "len": "4.07", "img": "img/m_gbm500lr.webp", "old": "img/m_gbm500lr_old.webp", "w": 578, "h": 84}, {"name": "Tusko-B", "len": "3.87", "img": "img/m_tuskob.webp", "old": "img/m_tuskob_old.webp", "w": 550, "h": 109}, {"name": "AGM-99", "len": "3.79", "img": "img/m_agm99.webp", "old": "img/m_agm99_old.webp", "w": 539, "h": 69}, {"name": "NL-98", "len": "3.71", "img": "img/m_nl98.webp", "old": "img/m_nl98_old.webp", "w": 528, "h": 89}, {"name": "AAM-36 Scimitar", "len": "3.64", "img": "img/m_scimitar.webp", "old": "img/m_scimitar_old.webp", "w": 518, "h": 92}, {"name": "AAM-29 Scythe", "len": "3.63", "img": "img/m_scythe.webp", "old": "img/m_scythe_old.webp", "w": 517, "h": 66}, {"name": "GPO-N", "len": "3.60", "img": "img/m_gpon.webp", "old": "img/m_gpon_old.webp", "w": 513, "h": 72}, {"name": "RAM-45", "len": "2.92", "img": "img/m_ram45.webp", "old": "img/m_ram45_old.webp", "w": 418, "h": 78}, {"name": "MMR-S3", "len": "2.87", "img": "img/m_mmr_s3.webp", "old": "img/m_mmr_s3_old.webp", "w": 410, "h": 70}, {"name": "GPO-500", "len": "2.73", "img": "img/m_gpo500.webp", "old": "img/m_gpo500_old.webp", "w": 391, "h": 154}, {"name": "IRM-S2", "len": "2.56", "img": "img/m_irm_s2.webp", "old": "img/m_irm_s2_old.webp", "w": 366, "h": 48}, {"name": "AGM-68", "len": "2.47", "img": "img/m_agm68.webp", "old": "img/m_agm68_old.webp", "w": 354, "h": 94}, {"name": "PAB-250", "len": "2.25", "img": "img/m_pab250.webp", "old": "img/m_pab250_old.webp", "w": 323, "h": 53}, {"name": "PAB-250LR", "len": "2.25", "img": "img/m_pab250lr.webp", "old": "img/m_pab250lr_old.webp", "w": 323, "h": 86}, {"name": "AGR-24 Kingpin", "len": "1.96", "img": "img/m_r24.webp", "old": "img/m_r24_old.webp", "w": 283, "h": 57}, {"name": "AGR-18 Lynchpin", "len": "1.94", "img": "img/m_r18.webp", "old": "img/m_r18_old.webp", "w": 280, "h": 35}, {"name": "PAB-80LR", "len": "1.80", "img": "img/m_pab80lr.webp", "old": "img/m_pab80lr_old.webp", "w": 261, "h": 80}, {"name": "PAB-125", "len": "1.67", "img": "img/m_pab125.webp", "old": "img/m_pab125_old.webp", "w": 242, "h": 41}, {"name": "AGM-48", "len": "1.62", "img": "img/m_agm48.webp", "old": "img/m_agm48_old.webp", "w": 235, "h": 47}, {"name": "Eyeball Mk.II", "len": "1.57", "img": "img/m_eye.webp", "old": "img/m_eye_old.webp", "w": 228, "h": 47}, {"name": "ATP-1", "len": "1.47", "img": "img/m_atp1.webp", "old": "img/m_atp1_old.webp", "w": 214, "h": 73}, {"name": "IRM-S1", "len": "1.46", "img": "img/m_irm_s1.webp", "old": "img/m_irm_s1_old.webp", "w": 213, "h": 28}, {"name": "AT-145", "len": "1.28", "img": "img/m_at145.webp", "old": "img/m_at145_old.webp", "w": 187, "h": 55}], "shut": {"old": "img/door_chicane_old.jpg", "new": "img/door_chicane_new.jpg", "alt": "Chicane flare dispenser", "cap": "Chicane, doors shut"}};
+const $=i=>document.getElementById(i), el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const press=(box,i)=>[...box.children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+let plane=0;
+function show(src,alt){const s=$('stage');let i=[...s.children].find(x=>x.dataset.s===src);if(!i){i=el('img',{src,alt:'',width:1800,height:900});i.dataset.s=src;s.append(i)}
+ s.setAttribute('aria-label',alt);const go=()=>{[...s.children].forEach(x=>x.classList.toggle('on',x===i))};s.dataset.want=src;i.complete?go():i.onload=()=>{if(s.dataset.want===src)go()}}
+function pick(p){plane=p;press($('planes'),p);const d=DATA.planes[p],c=$('chips');c.replaceChildren(...d.schemes.map((s,i)=>{const sw=el('i');sw.style.backgroundImage=`url(${s.chip})`;const b=el('button',{type:'button',className:'chip'},sw,el('span',{textContent:s.name}));b.onclick=()=>{press(c,i);show(s.img,`${d.name} in ${s.name}`)};return b}));press(c,0);show(d.schemes[0].img,`${d.name} in ${d.schemes[0].name}`)}
+DATA.planes.forEach((d,i)=>{const b=el('button',{type:'button',textContent:d.name});b.onclick=()=>pick(i);$('planes').append(b)});pick(0);
+function slider(c){const r=c.querySelector('input'),f=()=>c.style.setProperty('--x',r.value+'%');r.oninput=f;f()}
+let cp=0,cv=0;const cmp=$('cmp');
+function pair(){press($('cplanes'),cp);press($('cviews'),cv);const p=DATA.planes[cp],v=DATA.views[cv],[a,b]=cmp.querySelectorAll('img');a.src=`img/${p.id}_${v.id}_old.jpg`;b.src=`img/${p.id}_${v.id}_new.jpg`;a.alt=`${p.name}, ${v.name}, the game's version`;b.alt=`${p.name}, ${v.name}, with the mod`}
+DATA.planes.forEach((d,i)=>{const b=el('button',{type:'button',textContent:d.name});b.onclick=()=>{cp=i;pair()};$('cplanes').append(b)});
+DATA.views.forEach((d,i)=>{const b=el('button',{type:'button',textContent:d.name});b.onclick=()=>{cv=i;pair()};$('cviews').append(b)});pair();slider(cmp);
+const pairFig=x=>{const c=el('div',{className:'cmp'},el('img',{className:'a',src:x.old,alt:x.alt+", the game's version",loading:'lazy'}),el('img',{className:'b',src:x.new,alt:x.alt+', with the mod',loading:'lazy'}),el('b',{textContent:'Game'}),el('b',{textContent:'Mod'}),el('input',{type:'range',min:0,max:100,value:50,ariaLabel:'Compare: '+x.alt}));slider(c);return el('figure',{},c,el('figcaption',{textContent:x.cap}))};
+DATA.pits.forEach(x=>$('pits').append(pairFig(x)));
+$('doors').append(pairFig(DATA.shut));DATA.doors.forEach(x=>$('doors').append(el('figure',{},el('img',{src:x.img,alt:x.cap,loading:'lazy'}),el('figcaption',{textContent:x.cap}))));
+DATA.munitions.forEach(m=>{const i=el('img',{src:m.img,alt:m.name+', side view',loading:'lazy',width:m.w,height:m.h});i.dataset.w=m.w;i.dataset.a=m.img;i.dataset.b=m.old;$('rack').append(el('div',{},i,el('span',{textContent:m.name},el('em',{textContent:m.len+' m'}))))});
+[...$('which').children].forEach((b,k)=>b.onclick=()=>{press($('which'),k);$('rack').querySelectorAll('img').forEach(i=>i.src=k?i.dataset.b:i.dataset.a)});
+// one scale for all, also on a narrow screen
+const big=Math.max(...DATA.munitions.map(m=>m.w)),fit=()=>{const k=Math.min(1,$('rack').clientWidth/big);$('rack').querySelectorAll('img').forEach(i=>{i.style.width=i.dataset.w*k+'px'})};addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
